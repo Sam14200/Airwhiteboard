@@ -1,0 +1,232 @@
+.layout {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+/* ── Topbar ─────────────────────────────────────────────────────────────────── */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  height: 52px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+.backBtn {
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.backBtn:hover { color: var(--ink); background: var(--surface2); }
+
+.topCenter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.modeName { color: var(--ink-muted); }
+
+.topRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.studentCount {
+  font-size: 12px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+/* ── Main area ──────────────────────────────────────────────────────────────── */
+.main {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); /* mirror */
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.videoVisible { opacity: 0.55; } /* semi-transparent so strokes are clear */
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.canvasPicking {
+  cursor: cell;
+}
+
+/* Tracker cursor dot */
+.cursorDot {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid white;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  box-shadow: 0 0 12px rgba(255,255,255,0.5);
+  transition: left 0.05s, top 0.05s;
+  z-index: 10;
+}
+
+/* Start overlay */
+.startOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  z-index: 20;
+}
+
+.startCard {
+  text-align: center;
+  max-width: 380px;
+  padding: 40px;
+}
+
+.startIcon { font-size: 52px; margin-bottom: 16px; }
+.startCard h2 { font-size: 22px; font-weight: 800; margin-bottom: 10px; }
+.startCard p { color: var(--ink-muted); font-size: 14px; line-height: 1.6; margin-bottom: 24px; }
+
+/* Pick hint overlay */
+.pickHint {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(79,143,255,0.18);
+  border: 1px solid rgba(79,143,255,0.5);
+  border-radius: 40px;
+  padding: 8px 20px;
+  font-size: 13px;
+  color: #8dbfff;
+  pointer-events: none;
+  z-index: 30;
+  animation: fadeUp 0.3s ease;
+}
+
+/* ── Toolbar ────────────────────────────────────────────────────────────────── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 16px;
+  height: 60px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+  overflow-x: auto;
+}
+
+.toolGroup {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.divider {
+  width: 1px;
+  height: 28px;
+  background: var(--border);
+  margin: 0 8px;
+  flex-shrink: 0;
+}
+
+/* Color buttons */
+.colorBtn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--c);
+  border: 2px solid transparent;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+.colorBtn:hover { transform: scale(1.15); border-color: rgba(255,255,255,0.3); }
+.colorBtnActive {
+  border-color: white;
+  box-shadow: 0 0 10px var(--c);
+  transform: scale(1.15);
+}
+
+/* Size buttons */
+.sizeBtn {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-muted);
+  transition: all 0.15s;
+}
+.sizeBtn:hover { border-color: var(--accent); color: var(--accent); }
+.sizeBtnActive { border-color: var(--accent); color: var(--accent); background: rgba(79,143,255,0.1); }
+
+/* Sensitivity slider */
+.sliderWrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sliderLabel { font-size: 10px; color: var(--ink-muted); white-space: nowrap; font-family: "Space Mono", monospace; }
+.slider {
+  -webkit-appearance: none;
+  width: 80px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--border2);
+  outline: none;
+  cursor: pointer;
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  box-shadow: 0 0 6px var(--glow);
+}
+
+/* Color swatch preview */
+.swatchPreview {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 2px solid rgba(255,255,255,0.2);
+  margin-left: 8px;
+  flex-shrink: 0;
+}
